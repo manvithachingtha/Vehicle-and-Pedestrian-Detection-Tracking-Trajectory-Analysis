@@ -1,42 +1,41 @@
-
 # Vehicle and Pedestrian Detection, Tracking & Trajectory Analysis
 
-## Overview
+## 1. Project Overview
 
-This project uses **YOLO11 and ByteTrack** to detect, track, and analyze vehicles and pedestrians from traffic videos.
+This project implements a computer vision-based traffic monitoring and trajectory analysis system using **YOLO11 and ByteTrack**.
 
-The system processes a YouTube video directly through its streaming URL without downloading the original video. It identifies different road users, assigns tracking IDs, calculates their trajectories, and generates traffic statistics and preliminary traffic-safety metrics.
+It detects and tracks vehicles and pedestrians from traffic videos streamed directly from YouTube using yt-dlp and OpenCV, without downloading the original video.
 
-## Features
+The system identifies different vehicle categories, counts unique tracked objects, extracts their movement trajectories, and performs preliminary PET and TTC analysis.
 
-- **Vehicle Detection:** Detects cars, motorcycles, buses, and trucks.
-- **Pedestrian Detection:** Identifies people in traffic videos.
-- **Object Tracking:** Uses ByteTrack to maintain object IDs across video frames.
-- **Vehicle Counting:** Counts unique tracked cars, motorcycles, buses, and trucks.
-- **Pedestrian Counting:** Counts unique tracked pedestrians.
-- **Trajectory Extraction:** Records the movement coordinates of tracked objects.
-- **Trajectory Visualization:** Generates trajectory plots.
-- **PET Analysis:** Estimates Post-Encroachment Time (PET) from intersecting trajectories.
-- **TTC Analysis:** Calculates preliminary Time-to-Collision (TTC) estimates using object movement.
-- **Annotated Video:** Generates a processed video with bounding boxes, tracking IDs, and live counts.
+## 2. Objectives
 
-## Technologies Used
+- Detect vehicles and pedestrians in traffic videos.
+- Track detected objects across consecutive video frames.
+- Count cars, motorcycles, buses, trucks, and pedestrians.
+- Extract object trajectories and movement coordinates.
+- Visualize object trajectories.
+- Estimate Post-Encroachment Time (PET).
+- Estimate Time-to-Collision (TTC).
+- Generate an annotated traffic video and analysis reports.
+
+## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
+| Python | Programming language |
 | YOLO11 | Object detection |
 | ByteTrack | Multi-object tracking |
-| OpenCV | Video processing and annotation |
-| yt-dlp | YouTube video stream extraction |
+| OpenCV | Video processing |
+| yt-dlp | YouTube stream extraction |
 | Deno | JavaScript runtime for YouTube extraction |
-| NumPy | Numerical operations |
-| Pandas | Data processing and CSV generation |
+| NumPy | Numerical computations |
+| Pandas | Data processing |
 | Matplotlib | Trajectory visualization |
 
-## Object Classes
+## 4. Object Detection Classes
 
-The project detects the following COCO classes:
+The system detects five COCO object classes:
 
 | Object | YOLO Class ID |
 |---|---:|
@@ -46,7 +45,7 @@ The project detects the following COCO classes:
 | Bus | 5 |
 | Truck | 7 |
 
-## Project Structure
+## 5. Project Structure
 
 ```text
 AI/
@@ -66,67 +65,59 @@ AI/
 └── .venv/
 ```
 
-## Installation and Setup
+## 6. Installation and Setup
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd AI
 ```
 
-Alternatively, download the project and open its folder in VS Code.
-
-### 2. Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the Environment
+### Step 3: Activate the Environment
 
-**Windows PowerShell:**
+For Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Dependencies
+### Step 4: Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 5. Install Deno
+### Step 5: Install Deno
 
-Deno is used by yt-dlp to solve YouTube's JavaScript challenges.
-
-Install Deno using PowerShell:
+Deno is used by yt-dlp for YouTube JavaScript challenge solving.
 
 ```powershell
 irm https://deno.land/install.ps1 | iex
 ```
 
-Restart PowerShell if necessary and verify:
+Verify installation:
 
 ```powershell
 deno --version
 ```
 
-### 6. Download the YOLO11 Model
+### Step 6: YOLO Model
 
-The project uses the YOLO11 nano model.
+The project uses the YOLO11 nano model (`yolo11n.pt`).
 
-```bash
-yolo detect predict model=yolo11n.pt
-```
+The model can be downloaded automatically when the Python script initializes it, or placed in the project directory.
 
-Alternatively, the Python script can automatically download the model when it is initialized.
+## 7. Requirements
 
-## Requirements
-
-Create a `requirements.txt` file containing:
+Create a `requirements.txt` file:
 
 ```text
 ultralytics
@@ -137,102 +128,118 @@ pandas
 matplotlib
 ```
 
-Install all dependencies:
+Install:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Running the Project
+## 8. Running the Project
 
-Open PowerShell in the project directory.
-
-Activate the virtual environment:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Run the Python script:
+Activate the virtual environment and run:
 
 ```powershell
 python vehicle_pedestrian_analysis.py
 ```
 
-The system will:
+The program performs the following operations:
 
-1. Extract the YouTube video stream.
-2. Open the video using OpenCV.
-3. Load the YOLO11 detection model.
-4. Detect vehicles and pedestrians.
-5. Track objects using ByteTrack.
-6. Generate object counts and trajectories.
-7. Calculate preliminary PET and TTC estimates.
-8. Save the annotated video and analysis results.
+1. Extracts the YouTube video stream.
+2. Opens the video using OpenCV.
+3. Loads the YOLO11 model.
+4. Detects vehicles and pedestrians.
+5. Tracks objects using ByteTrack.
+6. Maintains tracking IDs.
+7. Counts unique tracked objects by category.
+8. Extracts trajectory coordinates.
+9. Performs preliminary PET and TTC calculations.
+10. Saves the annotated video and analysis results.
 
-## Output Files
+## 9. Experimental Results
 
-| Output | Description |
+The system was tested on an approximately 18-minute YouTube traffic video.
+
+### Vehicle Detection and Counting Results
+
+| Vehicle Category | Count |
+|---|---:|
+| Cars | 486 |
+| Motorcycles | 134 |
+| Buses | 30 |
+| Trucks | 217 |
+| **Total Vehicles** | **867** |
+
+### Pedestrian Detection Results
+
+| Category | Count |
+|---|---:|
+| Pedestrians | 253 |
+
+### Overall Tracking Results
+
+| Metric | Result |
+|---|---:|
+| Total Vehicles | 867 |
+| Total Pedestrians | 253 |
+| **Total Tracked Objects** | **1,120** |
+
+The total number of tracked objects is calculated as:
+
+**Total Tracked Objects = Total Vehicles + Total Pedestrians**
+
+867 + 253 = **1,120**
+
+These counts represent unique tracking IDs observed during video processing. They are not necessarily counts of vehicles crossing a particular road location.
+
+## 10. Output Files
+
+| File | Description |
 |---|---|
-| `annotated_traffic.mp4` | Traffic video with detection boxes, tracking IDs, and counts |
-| `trajectories.csv` | Object IDs, classes, timestamps, and trajectory coordinates |
+| `annotated_traffic.mp4` | Processed video with detection boxes, tracking IDs, and object counts |
+| `trajectories.csv` | Object IDs, timestamps, classes, and trajectory coordinates |
 | `trajectory_plot.png` | Visualization of tracked object trajectories |
-| `PET_results.csv` | Preliminary Post-Encroachment Time estimates |
-| `TTC_results.csv` | Preliminary Time-to-Collision estimates |
+| `PET_results.csv` | Preliminary PET estimates |
+| `TTC_results.csv` | Preliminary TTC estimates |
 
-## Traffic Statistics
+## 11. PET Analysis
 
-The system generates counts for:
+**Post-Encroachment Time (PET)** estimates the time difference between two road users passing through a shared conflict point.
 
-- Total cars
-- Total motorcycles
-- Total buses
-- Total trucks
-- Total vehicles
-- Total pedestrians
-- Total unique tracked objects
+The project uses extracted object trajectories to identify potential intersections and estimate the time difference between passages.
 
-Counts are based on unique tracking IDs observed throughout the video. Tracking ID switches may cause occasional duplicate counts.
+## 12. TTC Analysis
 
-## PET and TTC Analysis
+**Time-to-Collision (TTC)** estimates the time until two moving road users could potentially reach a collision state.
 
-### Post-Encroachment Time (PET)
+The current implementation uses tracked object positions and estimated pixel velocities to identify potential future proximity.
 
-PET estimates the time difference between two road users passing through a shared conflict point.
+**Research limitation:** The current PET and TTC calculations are preliminary pixel-based estimates. They are not calibrated real-world traffic safety measurements. Camera calibration, road-plane mapping, and validated conflict-point models are required for research-grade measurements.
 
-The project identifies potential intersections between object trajectories and estimates the time difference between their passages.
+## 13. Limitations
 
-### Time-to-Collision (TTC)
+- Object counts depend on detection and tracking accuracy.
+- Tracking ID switches may result in duplicate counts.
+- Unique tracked-object counts do not directly represent traffic volume.
+- PET and TTC estimates are preliminary and pixel-based.
+- Processing speed depends on hardware and video resolution.
+- YouTube stream availability may change.
 
-TTC analysis uses the recent positions of tracked objects to estimate relative movement and potential future proximity.
+## 14. Future Improvements
 
-**Note:** The current PET and TTC calculations are preliminary, pixel-based estimates. They are not calibrated real-world safety measurements. Accurate research-grade measurements require camera calibration, road-plane mapping, and validated conflict-point and collision models.
-
-## Important Notes
-
-- The original YouTube video is streamed rather than downloaded.
-- An internet connection is required.
-- The video is processed frame by frame.
-- Processing time depends on video length and computer performance.
-- The annotated output video and analysis files are saved locally.
-- YouTube stream availability and format selection may change.
-
-## Future Improvements
-
-- Implement virtual-line crossing for more accurate traffic volume counts.
+- Implement virtual-line crossing for traffic volume estimation.
 - Improve tracking consistency and reduce ID switches.
-- Apply camera calibration for real-world distance estimation.
-- Improve PET and TTC calculations with validated traffic-conflict models.
-- Add vehicle speed estimation.
+- Perform camera calibration for real-world distance estimation.
+- Improve PET and TTC calculations.
+- Estimate vehicle speeds.
 - Develop a real-time traffic monitoring dashboard.
 
-## Author
+## 15. Author
 
 **Manvitha Chintha**
 
 B.Tech Information Technology  
 National Institute of Technology Srinagar
 
-## License
+## 16. License
 
 This project is intended for educational and research purposes.
